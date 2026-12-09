@@ -40,7 +40,7 @@ jobs:
             ghcr.io/jeanm3ry/alobreach-runner@sha256:5f91afad8bd849a8a68c507903c061a54017684d9a2907cd483b10fa26514162 \
             -c 'printf "%s" "<toolchains><toolchain><type>jdk</type><provides><version>21</version></provides><configuration><jdkHome>$JAVA_HOME</jdkHome></configuration></toolchain></toolchains>" > /home/runner/.m2/toolchains.xml
                 mvn -B -ntp -q -DskipTests -Dproject.build.jdk.version=21 -Dbasepom.check.skip-prettier=true install
-                find . -name target -type d -prune -exec rm -rf {} +'
+                find . -name target -type d -prune -exec rm -rf {} +; rm -f dependency-reduced-pom.xml'
           git -C "$GITHUB_WORKSPACE" status --short | head
       - name: Alobreach runner 0.5.0-jdk21
         env:
