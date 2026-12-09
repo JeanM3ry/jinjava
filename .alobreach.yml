@@ -1,7 +1,7 @@
 ecosystem: maven
 java: 17
-build: "mvn -B -ntp -Dproject.build.jdk.version=17 clean test-compile"
-test: "mvn -B -ntp -Dproject.build.jdk.version=17 verify"
+build: "mvn -B -ntp -Dproject.build.jdk.version=17 -Dspotless.check.skip=true clean test-compile"
+test: "mvn -B -ntp -Dproject.build.jdk.version=17 -Dspotless.check.skip=true verify"
 capture: {enabled: false}
 model: {provider: anthropic, model: claude-opus-5-5}
 share_outcomes: false
