@@ -1,7 +1,7 @@
 ecosystem: maven
-java: 17
-build: "mvn -B -ntp -Dproject.build.jdk.version=17 -Dbasepom.check.skip-prettier=true clean test-compile"
-test: "mvn -B -ntp -Dproject.build.jdk.version=17 -Dbasepom.check.skip-prettier=true verify"
+java: 21
+build: "mvn -B -ntp -Dproject.build.jdk.version=21 -Dbasepom.check.skip-prettier=true clean test-compile"
+test: "mvn -B -ntp -Dproject.build.jdk.version=21 -Dbasepom.check.skip-prettier=true verify"
 capture: {enabled: false}
 model: {provider: anthropic, model: claude-opus-5-5}
 share_outcomes: false
